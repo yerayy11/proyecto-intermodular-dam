@@ -1,0 +1,13 @@
+# Backlog (orden de prioridad)
+
+1. [urgente] feature/seguridad-sesion: reglas de Firestore definitivas + listener
+   de parques dependiente de la sesión + editar/borrar solo el creador. Antes del 20/12.
+2. fix/login-rotacion: rememberSaveable en el login.
+3. chore/limpieza-repo: dejar de versionar .idea, README al día.
+4. feature/sync-borrados: propagar a Room los parques borrados en la nube.
+5. feature/perfil-publico: perfil sin email, nombre de usuario único, login que garantiza perfil.
+6. feature/modelo-parque: añadir lat y lng a la entidad (antes de tener datos reales).
+7. DOC · casos de uso y siguientes entregables según enunciado.
+8. Funcionalidades del MVP: cuestionario de nivel, árbol de progresión, movilidad,
+   respiración, racha, amigos y ranking, mapa, FAQ.
+9. Calidad: tests (racha), strings.xml, inyección de dependencias, permiso INTERNET.
