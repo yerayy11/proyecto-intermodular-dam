@@ -1,0 +1,12 @@
+# Estado del proyecto (actualizado: 2026-12-01)
+
+Entregado: memoria de definición y viabilidad (docs/) y prototipo
+(Auth con correo y Google, CRUD de parques en Firestore, caché Room con sincronización).
+
+Decisiones: Kotlin + Compose + MVVM; sin push (plan de pago), sin IA, sin chat general;
+sincronización con Room como fuente de la UI; amistad unilateral en el MVP.
+
+Pendiente de decidir: renombrar el paquete com.example.appcalistenia.
+Deadline técnico: reglas de Firestore en modo de prueba, caducan el 20/12/2026.
+
+Uso de IA: Gemini Plus como apoyo (prototipo y primera memoria). Revisar sus salidas.
