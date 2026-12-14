@@ -1,12 +1,14 @@
-# Estado del proyecto (actualizado: 2026-12-01)
+# Estado del proyecto (actualizado: 2026-12-14)
 
-Entregado: memoria de definición y viabilidad (docs/) y prototipo
-(Auth con correo y Google, CRUD de parques en Firestore, caché Room con sincronización).
+Entregado el 20/11/2026 (etiqueta entrega-1, commit 975ee16): memoria de definición y
+viabilidad y prototipo (Auth con correo y Google, CRUD de parques en Firestore,
+caché Room con sincronización).
 
-Decisiones: Kotlin + Compose + MVVM; sin push (plan de pago), sin IA, sin chat general;
-sincronización con Room como fuente de la UI; amistad unilateral en el MVP.
+Decisiones: Kotlin + Compose + MVVM; sin push, sin IA, sin chat general;
+Room como fuente de la UI; amistad unilateral en el MVP; se aplicarán todas las
+mejoras del backlog en el orden indicado.
 
-Pendiente de decidir: renombrar el paquete com.example.appcalistenia.
-Deadline técnico: reglas de Firestore en modo de prueba, caducan el 20/12/2026.
+URGENTE: las reglas de Firestore están en modo de prueba y caducan el 20/12/2026.
 
-Uso de IA: Gemini Plus como apoyo (prototipo y primera memoria). Revisar sus salidas.
+Uso de IA: permitido por el profesor, sin declaración. Gemini como apoyo; sus salidas
+son borradores que se revisan en un chat REVIEW.
