@@ -24,6 +24,7 @@ fun HomeScreen(
     homeViewModel: HomeViewModel = viewModel()
 ) {
     val parks by homeViewModel.parks.collectAsState()
+    val uid = homeViewModel.currentUserId
     var showDialog by remember { mutableStateOf(false) }
     var editingPark by remember { mutableStateOf<Park?>(null) }
 
@@ -47,11 +48,13 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = {
-                editingPark = null
-                showDialog = true
-            }) {
-                Icon(Icons.Default.Add, contentDescription = "Añadir parque")
+            if (uid != null) {
+                FloatingActionButton(onClick = {
+                    editingPark = null
+                    showDialog = true
+                }) {
+                    Icon(Icons.Default.Add, contentDescription = "Añadir parque")
+                }
             }
         }
     ) { padding ->
@@ -89,7 +92,8 @@ fun HomeScreen(
                                     Text(park.description, style = MaterialTheme.typography.bodyMedium)
                                 }
                             }
-                            Row {
+                            if (homeViewModel.canModify(park)) {
+                                Row {
                                 IconButton(onClick = {
                                     editingPark = park
                                     showDialog = true
@@ -99,6 +103,7 @@ fun HomeScreen(
                                 IconButton(onClick = { homeViewModel.deletePark(park.id) }) {
                                     Icon(Icons.Default.Delete, contentDescription = "Eliminar")
                                 }
+                            }
                             }
                         }
                     }
