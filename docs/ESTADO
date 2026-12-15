@@ -1,14 +1,21 @@
-# Estado del proyecto (actualizado: 2026-12-14)
+# Estado del proyecto (actualizado: 2026-12-15)
 
 Entregado el 20/11/2026 (etiqueta entrega-1, commit 975ee16): memoria de definición y
 viabilidad y prototipo (Auth con correo y Google, CRUD de parques en Firestore,
 caché Room con sincronización).
 
-Decisiones: Kotlin + Compose + MVVM; sin push, sin IA, sin chat general;
-Room como fuente de la UI; amistad unilateral en el MVP; se aplicarán todas las
-mejoras del backlog en el orden indicado.
+Completado el 15/12/2026 (rama feature/seguridad-sesion): listener de parques ligado
+a la sesión (uidFlow + flatMapLatest), control de propiedad en UI/ViewModel (canModify),
+bloqueo de guardado sin usuario y reglas definitivas de Firestore publicadas sin fecha
+de caducidad (versionadas en firestore.rules).
 
-URGENTE: las reglas de Firestore están en modo de prueba y caducan el 20/12/2026.
+Decisiones: Kotlin + Compose + MVVM; sin push, sin IA, sin chat general;
+Room como fuente de la UI; amistad unilateral en el MVP; users solo accesible al
+propio usuario; parks legible por cualquier sesión y editable/borrable solo por su
+creador (sin hasOnly hasta feature/modelo-parque).
+
+Pendientes inmediatos: ampliar reglas en perfil-publico y modelo-parque; sincronizar
+borrados offline en sync-borrados.
 
 Uso de IA: permitido por el profesor, sin declaración. Gemini como apoyo; sus salidas
 son borradores que se revisan en un chat REVIEW.

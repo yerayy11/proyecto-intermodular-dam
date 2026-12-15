@@ -1,6 +1,6 @@
 # Backlog (orden de ejecución)
 
-1. [urgente, antes del 20/12] feature/seguridad-sesion
+1. [HECHO - 15/12/2026] feature/seguridad-sesion
 2. fix/login-rotacion
 3. chore/limpieza-repo
 4. chore/renombrar-paquete
