@@ -19,8 +19,8 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
     val currentUserEmail: String
         get() = FirebaseAuth.getInstance().currentUser?.email ?: "Usuario"
 
-    val currentUserId: String
-        get() = FirebaseAuth.getInstance().currentUser?.uid ?: "offline_user"
+    val currentUserId: String?
+        get() = FirebaseAuth.getInstance().currentUser?.uid
 
     val parks: StateFlow<List<Park>> = repository.parks.stateIn(
         scope = viewModelScope,
@@ -28,14 +28,26 @@ class HomeViewModel(application: Application) : AndroidViewModel(application) {
         initialValue = emptyList()
     )
 
+    fun canModify(park: Park): Boolean {
+        val uid = currentUserId ?: return false
+        return park.createdBy == uid
+    }
+
     fun savePark(existingId: String?, name: String, city: String, description: String) {
+        val uid = currentUserId ?: return
         if (name.isBlank() || city.isBlank()) return
+        if (existingId != null) {
+            val existing = parks.value.firstOrNull { it.id == existingId } ?: return
+            if (existing.createdBy != uid) return
+        }
         viewModelScope.launch {
-            repository.savePark(existingId, name, city, description, currentUserId)
+            repository.savePark(existingId, name, city, description, uid)
         }
     }
 
     fun deletePark(parkId: String) {
+        val park = parks.value.firstOrNull { it.id == parkId } ?: return
+        if (!canModify(park)) return
         viewModelScope.launch {
             repository.deletePark(parkId)
         }
