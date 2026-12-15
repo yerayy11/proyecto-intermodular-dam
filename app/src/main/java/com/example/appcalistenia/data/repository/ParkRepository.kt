@@ -11,23 +11,43 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.util.UUID
+import android.util.Log
+import com.example.appcalistenia.data.remote.FirebaseAuthDataSource
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flatMapLatest
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ParkRepository(
     private val parkDao: ParkDao,
-    private val firestoreSource: FirestoreDataSource = FirestoreDataSource()
+    private val firestoreSource: FirestoreDataSource = FirestoreDataSource(),
+    private val authSource: FirebaseAuthDataSource = FirebaseAuthDataSource()
 ) {
     private val repoScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     init {
-        // Sincronización automática: todo cambio en Firestore actualiza Room
+        // El listener de Firestore solo existe mientras hay sesión
         repoScope.launch {
-            firestoreSource.observeParksRealtime().collect { remoteParks ->
-                val unsyncedIds = parkDao.getUnsyncedParks().map { it.id }.toSet()
-                val entitiesToCache = remoteParks
-                    .filterNot { it.id in unsyncedIds }
-                    .map { it.toEntity(isSynced = true) }
-                parkDao.insertOrUpdateAll(entitiesToCache)
-            }
+            authSource.uidFlow
+                .distinctUntilChanged()
+                .flatMapLatest { uid ->
+                    if (uid == null) {
+                        emptyFlow<List<Park>>()
+                    } else {
+                        firestoreSource.observeParksRealtime().catch { e ->
+                            Log.w("ParkRepository", "Listener de parques cerrado", e)
+                        }
+                    }
+                }
+                .collect { remoteParks ->
+                    val unsyncedIds = parkDao.getUnsyncedParks().map { it.id }.toSet()
+                    val entitiesToCache = remoteParks
+                        .filterNot { it.id in unsyncedIds }
+                        .map { it.toEntity(isSynced = true) }
+                    parkDao.insertOrUpdateAll(entitiesToCache)
+                }
         }
     }
 
@@ -69,7 +89,8 @@ class ParkRepository(
     }
 
     suspend fun syncPendingChanges() {
-        val pending = parkDao.getUnsyncedParks()
+        val uid = authSource.currentUser?.uid ?: return
+        val pending = parkDao.getUnsyncedParks().filter { it.toDomain().createdBy == uid }
         pending.forEach { entity ->
             runCatching {
                 firestoreSource.upsertPark(entity.toDomain())

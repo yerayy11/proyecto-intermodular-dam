@@ -24,7 +24,10 @@ class FirestoreDataSource(
 
     fun observeParksRealtime(): Flow<List<Park>> = callbackFlow {
         val registration = parksRef.addSnapshotListener { snapshot, error ->
-            if (error != null) return@addSnapshotListener
+            if (error != null) {
+                close(error)
+                return@addSnapshotListener
+            }
             if (snapshot != null) {
                 val parks = snapshot.documents.mapNotNull { doc ->
                     doc.toObject(Park::class.java)?.copy(id = doc.id)
